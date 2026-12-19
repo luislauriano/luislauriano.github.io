@@ -1,0 +1,8 @@
+---
+// Renders a text in both languages; CSS shows the one picked in <html data-lang>.
+interface Props {
+  t: { en: string; pt: string };
+}
+const { t } = Astro.props;
+---
+<span class="i18n-en" lang="en">{t.en}</span><span class="i18n-pt" lang="pt-BR">{t.pt}</span>
