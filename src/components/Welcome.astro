@@ -2,12 +2,13 @@
 interface Publication {
   title: string;
   conference: string;
+  year: string;
 }
 
 interface Experience {
   company: string;
   role: string;
-  period: string;
+  period?: string;
   description: string;
 }
 
@@ -17,10 +18,14 @@ interface Startup {
   description: string;
 }
 
+interface Project {
+  title: string;
+  description: string;
+}
+
 interface Talk {
   title: string;
   event: string;
-  date: string;
 }
 
 interface Achievement {
@@ -29,64 +34,99 @@ interface Achievement {
   year: string;
 }
 
+const fullName = "Luis Vinicius Lauriano de França";
+const email = "lvlf@cin.ufpe.br";
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/luislauriano", icon: "github" },
+  { label: "Email", href: `mailto:${email}`, icon: "mail" },
+];
+
+const navItems = [
+  { name: "Experience", href: "#experience" },
+  { name: "Startup", href: "#startup" },
+  { name: "Publications", href: "#publications" },
+  { name: "Projects", href: "#projects" },
+  { name: "Talks", href: "#talks" },
+  { name: "Achievements", href: "#achievements" },
+];
+
 const publications: Publication[] = [
   {
     title: "An innovative model to mitigate the impact of oil and steel price dynamics on oil & gas sector projects",
-    conference: "21st Brazilian Meeting on Artificial Intelligence and Computational Intelligence (ENIAC 2024), Belém/PA"
-  }
+    conference: "21st Brazilian Meeting on Artificial Intelligence and Computational Intelligence (ENIAC 2024), Belém/PA",
+    year: "2024",
+  },
 ];
 
 const experiences: Experience[] = [
   {
     company: "Fundação 1Bi",
     role: "Data Engineer",
-    period: "Feb 2023 - Present",
-    description: "Responsible for building and modernizing data architecture and pipelines for Fundação 1Bi's products, focusing on data solutions for educational platforms. Using tools like Airflow, DBT, Metabase, Airbyte, AWS (Athena, S3, Glue, RDS, DynamoDB) to compose a modern data stack architecture."
+    period: "Feb 2023 – Present",
+    description: "Responsible for building and modernizing data architecture and pipelines for Fundação 1Bi's products, focusing on data solutions for educational platforms. Using tools like Airflow, DBT, Metabase, Airbyte, AWS (Athena, S3, Glue, RDS, DynamoDB) to compose a modern data stack architecture.",
   },
   {
     company: "Data Rudder",
     role: "Junior Data Scientist",
-    period: "Aug 2021 - Jan 2023",
-    description: "Worked on supervised and unsupervised machine learning projects for clients in retail, finance, credit, health, and fraud sectors. Built predictive models (churn, risk scoring, fraud, real estate pricing) and results presentation dashboards."
+    period: "Aug 2021 – Jan 2023",
+    description: "Worked on supervised and unsupervised machine learning projects for clients in retail, finance, credit, health, and fraud sectors. Built predictive models (churn, risk scoring, fraud, real estate pricing) and results presentation dashboards.",
   },
   {
     company: "Federal University of Pernambuco",
     role: "PIBIC Researcher",
-    period: "Sep 2020 - Oct 2021",
-    description: "Research on project management practices in information consulting companies, evaluating management maturity based on the PMMM model."
+    period: "Sep 2020 – Oct 2021",
+    description: "Research on project management practices in information consulting companies, evaluating management maturity based on the PMMM model.",
   },
   {
     company: "UFPE",
     role: "Academic Monitor",
-    description: "Programming and Operating Systems (May - Aug 2021). Usability and Information Architecture (Feb - May 2022). Supported professors in didactic activities and evaluations."
+    period: "2021 – 2022",
+    description: "Programming and Operating Systems (May – Aug 2021). Usability and Information Architecture (Feb – May 2022). Supported professors in didactic activities and evaluations.",
   },
   {
     company: "National Treasury Attorney General's Office",
     role: "IT Intern (Programmer)",
-    period: "Sep 2020 - Aug 2021",
-    description: "Automation of repetitive processes and development of internal systems using Python and JavaScript. Creation of PRFN5's institutional website."
-  }
+    period: "Sep 2020 – Aug 2021",
+    description: "Automation of repetitive processes and development of internal systems using Python and JavaScript. Creation of PRFN5's institutional website.",
+  },
 ];
 
 const startup: Startup[] = [
-
   {
     company: "Recria",
     role: "Co-founder",
-    description: "Responsible for data strategy and development of technology-based products addressing the circular economy. The startup is currently in the pre-incubation phase and finalizing its MVP through the innovation program of UPE and UFPE, and Recria won the 2024 Open Innovation competition run by the Recife City Hall."
+    description: "Responsible for data strategy and development of technology-based products addressing the circular economy. The startup is currently in the pre-incubation phase and finalizing its MVP through the innovation program of UPE and UFPE, and Recria won the 2024 Open Innovation competition run by the Recife City Hall.",
   },
-  
+];
+
+const projects: Project[] = [
+  {
+    title: "FolIA",
+    description: "A personal project for an artificial intelligence agent developed to offer personalized support to revelers during Carnival in Recife and Olinda. FoLIA helps users create optimized itineraries based on their interests (such as free bloco parties, VIP boxes, children's sections), their origin location, and the number of bloco parties they want. The project was developed with a focus on accessibility, organization, and safety, promoting a more relaxed, free, and personalized Carnival experience.",
+  },
+  {
+    title: "World Cup 2022 Outcome Prediction",
+    description: "Machine learning project to predict outcomes of 2022 World Cup matches using historical data, built for study and exploration of model performance in tournament-style events.",
+  },
+  {
+    title: "League of Legends Match Prediction",
+    description: "End-to-end ML project predicting match results based on the blue side advantage. Included data collection, preprocessing, dimensionality reduction, and models using XGBoost and logistic regression via PyCaret.",
+  },
+  {
+    title: "Covid-19 Early Case Analysis",
+    description: "Data analysis project tracking global Covid-19 trends from January to March 2020, identifying early warning signs of rising death rates in countries like the US before the peak of the outbreak.",
+  },
 ];
 
 const talks: Talk[] = [
-
   {
     title: "Data Balancing with Python to Mitigate Sampling and Algorithmic Bias",
     event: "Python Nordeste 2024",
   },
   {
     title: "Building a Machine Learning Model to Predict Possible World Cup 2022 Outcomes",
-    event: "AfroPython 2023 | TDC Connections 2023 | GitHub Global Latinx Tech Conference 2022",
+    event: "AfroPython 2023 · TDC Connections 2023 · GitHub Global Latinx Tech Conference 2022",
   },
   {
     title: "The First Three Months of 2020 – Python Analysis of the Initial Impact of COVID-19",
@@ -95,304 +135,563 @@ const talks: Talk[] = [
   {
     title: "What Happens When You Combine Spotify, Python, and Data Science",
     event: "Python Brasil 2020",
-  }
+  },
 ];
 
 const achievements: Achievement[] = [
-
-  {
-    title: "2nd Place - Hacker Cidadão Hackathon",
-    description: "Winner (2nd place) with the project Copiba, organized by Emprel and Recife City Hall",
-    year: "2025"
-  },
-  {
-    title: "1st Place - Hello Future Hackathon",
-    description: "International hackathon organized by Hedera and AngelHack",
-    year: "2024"
-  },
-  {
-    title: "2nd Place - Campus Party Nordeste Hackathon",
-    description: "Winner (2nd place) with the project Jaiminho for the Correios Challenge",
-    year: "2024"
-  },
-  {
-    title: "Selected Project - Campus Mobile (Smart Cities category)",
-    description: "Project Recria selected by Claro Brasil",
-    year: "2024"
-  },
-  {
-    title: "1st Place - Hacker Cidadão Hackathon",
-    description: "Winner (1st place) with the project Recria, organized by Emprel and Recife City Hall",
-    year: "2023"
-  },
-  {
-    title: "3rd Place - Campus Party Goiás Hackathon",
-    description: "Winner (3rd place) with the project EduWatch",
-    year: "2023"
-  },
-  {
-    title: "1st Place - Mover Program",
-    description: "Winner (1st place) in the UFPE Information Technology Center Program",
-    year: "2019"
-  }
+  { title: "2nd Place – Hacker Cidadão Hackathon", description: "Winner (2nd place) with the project Copiba, organized by Emprel and Recife City Hall", year: "2025" },
+  { title: "1st Place – Hello Future Hackathon", description: "International hackathon organized by Hedera and AngelHack", year: "2024" },
+  { title: "2nd Place – Campus Party Nordeste Hackathon", description: "Winner (2nd place) with the project Jaiminho for the Correios Challenge", year: "2024" },
+  { title: "Selected Project – Campus Mobile (Smart Cities category)", description: "Project Recria selected by Claro Brasil", year: "2024" },
+  { title: "1st Place – Hacker Cidadão Hackathon", description: "Winner (1st place) with the project Recria, organized by Emprel and Recife City Hall", year: "2023" },
+  { title: "3rd Place – Campus Party Goiás Hackathon", description: "Winner (3rd place) with the project EduWatch", year: "2023" },
+  { title: "1st Place – Mover Program", description: "Winner (1st place) in the UFPE Information Technology Center Program", year: "2019" },
 ];
 
+const pad = (n: number) => String(n + 1).padStart(2, "0");
+const year = new Date().getFullYear();
 ---
 
-<div class="container">
-  <nav>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#startup">Startup</a>
-    <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
-    <a href="#talks">Talks</a>
-    <a href="#achievements">Achievements</a>
-  </nav>
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">{fullName}</a>
+    <div class="nav-links">
+      {navItems.map((item) => <a href={item.href}>{item.name}</a>)}
+    </div>
+    <button class="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+      <svg class="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="nav-mobile" hidden>
+    {navItems.map((item) => <a href={item.href}>{item.name}</a>)}
+  </div>
+</nav>
 
-  <main>
-    <section id="about" class="section profile">
-      <div class="profile-content">
-        <h1>Luis Vinicius Lauriano de França</h1>
-        <p class="role">Research and Data Engineer | Master in Computer Science - UFPE </p>
-        <p class="email">lvlf@cin.ufpe.br</p>
-        <p class="bio">
-          My research focuses on developing fairness strategies for supervised machine learning models. 
-          I explore how ethical principles and social justice can be integrated into the evaluation and 
-          deployment of machine learning models. My work aims to identify, measure, and mitigate biases 
-          to promote more equitable outcomes. I am also interested in developing methods to detect 
-          discrimination and assess fairness in facial recognition systems. My research interests include 
-          ethics, justice, and the social impact of machine learning and artificial intelligence.
-        </p>
+<main id="top">
+  <!-- Hero -->
+  <section class="hero fade-up">
+    <div class="wrap hero-grid">
+      <div class="hero-id">
+        <div class="avatar" aria-hidden="true">LV</div>
+        <h1>{fullName}</h1>
+        <p class="hero-role">Research and Data Engineer</p>
+        <p class="hero-edu">Master in Computer Science — UFPE</p>
+        <p class="hero-edu">{email}</p>
+        <div class="socials">
+          {socials.map((s) => (
+            <a href={s.href} target={s.icon === "mail" ? undefined : "_blank"} rel="noopener noreferrer" aria-label={s.label} title={s.label} class="social">
+              {s.icon === "github" ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+              )}
+            </a>
+          ))}
+        </div>
       </div>
-    </section>
 
-    <section id="experience" class="section">
-      <h2>Experience</h2>
-      {experiences.map(exp => (
-        <div class="experience-item">
-          <h3>{exp.company} - {exp.role}</h3>
-          <p class="period">{exp.period}</p>
-          <p class="description">{exp.description}</p>
+      <div class="hero-bio">
+        <p class="eyebrow">Fairness · Machine Learning · Data Engineering</p>
+        <div class="bio">
+          <p class="bio-lead">
+            My research focuses on developing fairness strategies for supervised machine learning models.
+            I explore how ethical principles and social justice can be integrated into the evaluation and
+            deployment of machine learning models.
+          </p>
+          <p class="bio-small">
+            My work aims to identify, measure, and mitigate biases to promote more equitable outcomes.
+            I am also interested in developing methods to detect discrimination and assess fairness in
+            facial recognition systems. My research interests include <span class="hl">ethics</span>,
+            <span class="hl">justice</span>, and the <span class="hl">social impact</span> of machine
+            learning and artificial intelligence.
+          </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Experience</h2></div>
+      <div class="rows">
+        {experiences.map((exp) => (
+          <article class="row">
+            <div class="row-meta">
+              <span class="meta-strong">{exp.period}</span>
+            </div>
+            <div class="row-body">
+              <h3>{exp.role}</h3>
+              <p class="row-accent">{exp.company}</p>
+              <p class="row-text">{exp.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Startup -->
+  <section id="startup" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Startup</h2></div>
+      <div class="rows">
+        {startup.map((stp) => (
+          <article class="row">
+            <div class="row-meta">
+              <span class="tag">{stp.role}</span>
+            </div>
+            <div class="row-body">
+              <h3>{stp.company}</h3>
+              <p class="row-text">{stp.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="publications" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Publications</h2></div>
+      <div class="rows">
+        {publications.map((pub, i) => (
+          <article class="row">
+            <div class="row-meta">
+              <span class="num">{pad(i)}</span>
+              <span class="tag">ENIAC · {pub.year}</span>
+            </div>
+            <div class="row-body">
+              <h3>{pub.title}</h3>
+              <p class="row-faint">{pub.conference}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Projects</h2></div>
+      <div class="cards">
+        {projects.map((p, i) => (
+          <article class="card">
+            <span class="num">{pad(i)}</span>
+            <h3>{p.title}</h3>
+            <p class="row-text">{p.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Talks -->
+  <section id="talks" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Talks</h2></div>
+      <div class="rows">
+        {talks.map((talk, i) => (
+          <article class="row">
+            <div class="row-meta">
+              <span class="num">{pad(i)}</span>
+            </div>
+            <div class="row-body">
+              <h3>{talk.title}</h3>
+              <p class="row-accent">{talk.event}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Achievements</h2>
+        <span class="section-sub">Innovation &amp; technology competitions</span>
+      </div>
+      <div class="rows">
+        {achievements.map((a) => (
+          <article class="row">
+            <div class="row-meta">
+              <span class="meta-strong">{a.year}</span>
+            </div>
+            <div class="row-body">
+              <h3>{a.title}</h3>
+              <p class="row-faint">{a.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© {year} {fullName}</p>
+    <div class="footer-links">
+      {socials.map((s) => (
+        <a href={s.href} target={s.icon === "mail" ? undefined : "_blank"} rel="noopener noreferrer">
+          {s.label}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+        </a>
       ))}
-    </section>
-
-    <section id="startup" class="section">
-      <h2>Startup</h2>
-      {startup.map(stp => (
-        <div class="startup-item">
-          <h3>{stp.company} - {stp.role}</h3>
-          <p class="description">{stp.description}</p>
-        </div>
-      ))}
-    </section>
-
-    <section id="publications" class="section">
-      <h2>Publications</h2>
-      {publications.map(pub => (
-        <div class="publication-item">
-          <h3>{pub.title}</h3>
-          <p>{pub.conference}</p>
-        </div>
-      ))}
-    </section>
-
-   <section id="projects" class="section">
-  <h2>Projects</h2>
-
-  <div class="project-item">
-   
-  <div class="project-item">
-    <h3>FolIA</h3>
-    <p>
-      A personal project for an artificial intelligence agent developed to offer personalized support to revelers during Carnival in Recife and Olinda. FoLIA helps users create optimized itineraries based on their interests (such as free bloco parties, VIP boxes, children's sections), their origin location, and the number of bloco parties they want. The project was developed with a focus on accessibility, organization, and safety, promoting a more relaxed, free, and personalized Carnival experience.
-    </p>
+    </div>
   </div>
+</footer>
 
-  <div class="project-item">
-    <h3>World Cup 2022 Outcome Prediction</h3>
-    <p>
-      Machine learning project to predict outcomes of 2022 World Cup matches using historical data, built for study and exploration of model performance in tournament-style events.
-    </p>
-  </div>
+<script>
+  const nav = document.querySelector(".nav");
+  const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
+  const menu = document.getElementById("mobile-menu");
 
-  <div class="project-item">
-    <h3>League of Legends Match Prediction</h3>
-    <p>
-      End-to-end ML project predicting match results based on the blue side advantage. Included data collection, preprocessing, dimensionality reduction, and models using XGBoost and logistic regression via PyCaret.
-    </p>
-  </div>
+  const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 12);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-  <div class="project-item">
-    <h3>Covid-19 Early Case Analysis</h3>
-    <p>
-      Data analysis project tracking global Covid-19 trends from January to March 2020, identifying early warning signs of rising death rates in countries like the US before the peak of the outbreak.
-    </p>
-  </div>
-</section>
-
-
-    <section id="talks" class="section">
-      <h2>Talks</h2>
-      {talks.map(talk => (
-        <div class="talk-item">
-          <h3>{talk.title}</h3>
-          <p class="event">{talk.event}</p>
-          <p class="date">{talk.date}</p>
-        </div>
-      ))}
-    </section>
-
-    <section id="achievements" class="section">
-      <h2>Achievements in Innovation and Technology Competitions</h2>
-      {achievements.map(achievement => (
-        <div class="achievement-item">
-          <h3>{achievement.title}</h3>
-          <p class="year">{achievement.year}</p>
-          <p class="description">{achievement.description}</p>
-        </div>
-      ))}
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2024 Luis Vinicius Lauriano de França</p>
-  </footer>
-</div>
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+    nav?.classList.toggle("open", open);
+  };
+  toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+</script>
 
 <style>
-  .container {
-    max-width: 800px;
+  .wrap {
+    max-width: 64rem;
     margin: 0 auto;
-    padding: 2rem;
-    font-family: 'Inter', sans-serif;
-    color: #333;
-    line-height: 1.6;
   }
 
-  nav {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 4rem;
-    justify-content: center;
+  /* Navigation */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgba(250, 249, 246, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
   }
-
-  nav a {
-    color: #666;
-    text-decoration: none;
-    font-size: 1.1rem;
-    transition: color 0.3s ease;
+  .nav.scrolled,
+  .nav.open {
+    border-bottom-color: rgba(231, 228, 221, 0.8);
   }
-
-  nav a:hover {
-    color: #000;
-  }
-
-  .section {
-    margin-bottom: 4rem;
-  }
-
-  .profile {
-    min-height: calc(100vh - 200px);
+  .nav-inner {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 4rem;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav-brand {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s;
+  }
+  .nav-brand:hover { color: var(--ink-muted); }
+  .nav-links {
+    display: flex;
+    gap: 1.6rem;
+  }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    color: var(--ink-muted);
+    padding: 0.25rem 0;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-toggle {
+    display: none;
+    align-items: center;
     justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
   }
-
-  .profile-content {
-    text-align: center;
-    max-width: 700px;
+  .nav-toggle:hover { color: var(--ink); background: var(--subtle); }
+  .nav-toggle .icon-close { display: none; }
+  .nav.open .icon-open { display: none; }
+  .nav.open .icon-close { display: block; }
+  .nav-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(231, 228, 221, 0.8);
   }
+  .nav-mobile[hidden] { display: none; }
+  .nav-mobile a { font-size: 0.875rem; color: var(--ink-muted); }
+  .nav-mobile a:hover { color: var(--ink); }
 
-  h1 {
-    font-size: 2.5rem;
-    margin: 0;
-    font-weight: 600;
+  /* Hero */
+  .hero {
+    padding: 7rem 2rem 3rem;
   }
-
-  h2 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 3rem;
+    align-items: start;
   }
-
-  h3 {
-    font-size: 1.3rem;
+  .avatar {
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 1rem;
+    background: var(--surface);
+    color: var(--accent);
+    font-family: var(--serif);
+    font-size: 2.25rem;
+    font-weight: 500;
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--border), 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  .hero h1 {
+    font-size: 26px;
+    line-height: 1.2;
     margin-bottom: 0.5rem;
-    font-weight: 600;
   }
-
-  .role {
-    font-size: 1.2rem;
-    color: #666;
-    margin: 0.5rem 0;
+  .hero-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-bottom: 0.375rem;
   }
-
-  .email {
-    color: #666;
-    margin-bottom: 1.5rem;
+  .hero-edu {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
   }
-
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    transition: all 0.2s;
+  }
+  .social:hover {
+    color: var(--ink);
+    border-color: rgba(26, 25, 23, 0.4);
+    transform: translateY(-2px);
+  }
+  .hero-bio { padding-top: 0.25rem; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    margin-bottom: 0.75rem;
+  }
   .bio {
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
-    line-height: 1.8;
+    font-family: var(--serif);
+    color: var(--ink-muted);
+  }
+  .bio p + p { margin-top: 0.875rem; }
+  .bio-lead {
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.62;
+  }
+  .bio-small {
+    font-size: 16px;
+    line-height: 1.68;
+  }
+  .hl { color: var(--ink); }
+
+  /* Sections */
+  .section {
+    padding: 2.5rem 2rem;
+    border-top: 1px solid rgba(231, 228, 221, 0.7);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid rgba(26, 25, 23, 0.15);
+    margin-bottom: 0.25rem;
+  }
+  .section-head h2 { font-size: 1.5rem; }
+  .section-sub {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    text-align: right;
   }
 
-  .experience-item, .startup-item, .publication-item, .project-item, .talk-item, .achievement-item {
-    margin-bottom: 2rem;
+  .row {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding: 0.9rem 0.75rem;
+    margin: 0 -0.75rem;
+    border-radius: 0.5rem;
+    transition: background 0.2s;
+  }
+  .row + .row { border-top: 1px solid rgba(231, 228, 221, 0.8); }
+  .row:hover { background: rgba(243, 241, 236, 0.5); }
+  .row-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+  }
+  .num {
+    font-family: var(--serif);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  .meta-strong {
+    font-family: var(--serif);
+    font-size: 0.875rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .row h3,
+  .card h3 {
+    font-size: 17px;
+    line-height: 1.35;
+    margin-bottom: 0.125rem;
+  }
+  .row-accent {
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-top: 0.125rem;
+  }
+  .row-faint {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+  .row-text {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin-top: 0.375rem;
   }
 
-  .period, .date, .year {
-    color: #666;
-    font-size: 0.9rem;
-    margin: 0.2rem 0;
+  /* Project cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.25rem;
   }
-
-  .description {
-    margin-top: 0.5rem;
+  .card {
+    background: var(--surface);
+    border: 1px solid rgba(231, 228, 221, 0.9);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.375rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
   }
-
-  .event {
-    color: #666;
-    font-style: italic;
+  .card:hover {
+    border-color: #d3cec4;
+    box-shadow: 0 6px 24px -12px rgba(26, 25, 23, 0.12);
   }
+  .card .num { display: block; margin-bottom: 0.375rem; }
 
-  footer {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid #eee;
-    text-align: center;
-    color: #666;
+  /* Footer */
+  .footer {
+    border-top: 1px solid rgba(231, 228, 221, 0.8);
+    margin-top: 2rem;
+    padding: 1.75rem 2rem;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    color: var(--ink-muted);
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-links svg { opacity: 0.4; transition: opacity 0.2s, transform 0.2s; }
+  .footer-links a:hover svg { opacity: 1; transform: translate(2px, -2px); }
+
+  /* Motion */
+  @keyframes fadeUp {
+    from { opacity: 0.4; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: inline-flex; }
   }
 
   @media (max-width: 768px) {
-    .container {
-      padding: 1rem;
-    }
-
-    nav {
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    h1 {
-      font-size: 2rem;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-    }
-
-    .bio {
-      font-size: 1rem;
-    }
-
-    .profile {
-      min-height: auto;
-      padding: 4rem 0;
-    }
+    .nav-inner { padding: 0 1.5rem; }
+    .hero { padding: 6rem 1.5rem 2.5rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-id { text-align: center; }
+    .avatar { margin-left: auto; margin-right: auto; width: 6rem; height: 6rem; }
+    .hero h1 { font-size: 1.25rem; }
+    .socials { justify-content: center; }
+    .bio-lead { font-size: 17px; }
+    .bio-small { font-size: 15px; }
+    .section { padding: 2rem 1.5rem; }
+    .section-head h2 { font-size: 1.25rem; }
+    .row { grid-template-columns: 1fr; gap: 0.25rem; }
+    .cards { grid-template-columns: 1fr; }
+    .footer { padding: 1.75rem 1.5rem; }
+    .footer-inner { flex-direction: column; }
   }
 </style>
