@@ -3,6 +3,7 @@ interface Publication {
   title: string;
   conference: string;
   year: string;
+  url?: string;
 }
 
 interface Experience {
@@ -42,6 +43,7 @@ const publications: Publication[] = [
   {
     title: "An innovative model to mitigate the impact of oil and steel price dynamics on oil & gas sector projects",
     conference: "21st Brazilian Meeting on Artificial Intelligence and Computational Intelligence (ENIAC 2024), Belém/PA",
+    url: "https://sol.sbc.org.br/index.php/eniac/article/view/33815",
     year: "2024",
   },
 ];
@@ -56,7 +58,7 @@ const experiences: Experience[] = [
   {
     company: "Fundação 1Bi",
     role: "Data Engineer",
-    period: "Feb 2023 – Present",
+    period: "Feb 2023 – Mar 2026",
     description: "Responsible for building and modernizing data architecture and pipelines for Fundação 1Bi's products, focusing on data solutions for educational platforms. Using tools like Airflow, DBT, Metabase, Airbyte, AWS (Athena, S3, Glue, RDS, DynamoDB) to compose a modern data stack architecture.",
   },
   {
@@ -222,7 +224,7 @@ const year = new Date().getFullYear();
       <div class="section-head"><h2>Publications</h2></div>
       <div class="rows">
         {publications.map((pub, i) => (
-          <article class="row">
+          <a class="row row-link" href={pub.url} target="_blank" rel="noopener noreferrer">
             <div class="row-meta">
               <span class="num">{pad(i)}</span>
               <span class="tag">ENIAC · {pub.year}</span>
@@ -231,7 +233,8 @@ const year = new Date().getFullYear();
               <h3>{pub.title}</h3>
               <p class="row-faint">{pub.conference}</p>
             </div>
-          </article>
+            <svg class="row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+          </a>
         ))}
       </div>
     </div>
@@ -558,6 +561,16 @@ const year = new Date().getFullYear();
   .row-list li + li { margin-top: 0.2rem; }
   .row-list li::marker { color: var(--ink-faint); }
 
+  .row-link { grid-template-columns: 3fr 8.5fr 0.5fr; }
+  .row-link h3 { transition: color 0.2s; }
+  .row-link:hover h3 { color: var(--accent); }
+  .row-arrow {
+    justify-self: end;
+    color: var(--ink-faint);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .row-link:hover .row-arrow { color: var(--ink); transform: translate(2px, -2px); }
+
   /* Project cards */
   .cards {
     display: grid;
@@ -632,7 +645,8 @@ const year = new Date().getFullYear();
     .bio-small { font-size: 15px; }
     .section { padding: 2rem 1.5rem; }
     .section-head h2 { font-size: 1.25rem; }
-    .row { grid-template-columns: 1fr; gap: 0.25rem; }
+    .row, .row-link { grid-template-columns: 1fr; gap: 0.25rem; }
+    .row-arrow { display: none; }
     .cards { grid-template-columns: 1fr; }
     .footer { padding: 1.75rem 1.5rem; }
     .footer-inner { flex-direction: column; }
