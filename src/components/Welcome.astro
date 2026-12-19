@@ -561,11 +561,14 @@ const year = new Date().getFullYear();
   .row-list li + li { margin-top: 0.2rem; }
   .row-list li::marker { color: var(--ink-faint); }
 
-  .row-link { grid-template-columns: 3fr 8.5fr 0.5fr; }
+  .row-link { position: relative; }
+  .row-link .row-body { padding-right: 2rem; }
   .row-link h3 { transition: color 0.2s; }
   .row-link:hover h3 { color: var(--accent); }
   .row-arrow {
-    justify-self: end;
+    position: absolute;
+    top: 1.15rem;
+    right: 0.75rem;
     color: var(--ink-faint);
     transition: color 0.2s, transform 0.2s;
   }
@@ -645,7 +648,8 @@ const year = new Date().getFullYear();
     .bio-small { font-size: 15px; }
     .section { padding: 2rem 1.5rem; }
     .section-head h2 { font-size: 1.25rem; }
-    .row, .row-link { grid-template-columns: 1fr; gap: 0.25rem; }
+    .row { grid-template-columns: 1fr; gap: 0.25rem; }
+    .row-link .row-body { padding-right: 0; }
     .row-arrow { display: none; }
     .cards { grid-template-columns: 1fr; }
     .footer { padding: 1.75rem 1.5rem; }
