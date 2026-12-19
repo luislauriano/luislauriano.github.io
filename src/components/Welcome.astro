@@ -1,26 +1,29 @@
 ---
+import T from "./T.astro";
+
+type L = { en: string; pt: string };
+
 interface Publication {
   title: string;
-  conference: string;
+  conference: L;
   year: string;
   url?: string;
 }
 
 interface Experience {
   company: string;
-  role: string;
-  period?: string;
-  description: string;
-  highlights?: string[];
+  role: L;
+  period: L;
+  description: L;
 }
 
 interface Project {
-  title: string;
-  description: string;
+  title: L;
+  description: L;
 }
 
 interface Talk {
-  title: string;
+  title: L;
   event: string;
 }
 
@@ -32,17 +35,34 @@ const socials = [
   { label: "Email", href: `mailto:${email}`, icon: "mail" },
 ];
 
+const ui = {
+  experience: { en: "Experience", pt: "Experiência" },
+  publications: { en: "Publications", pt: "Publicações" },
+  projects: { en: "Projects", pt: "Projetos" },
+  talks: { en: "Talks", pt: "Palestras" },
+  role: { en: "Research and Data Engineer", pt: "Pesquisador e Engenheiro de Dados" },
+  master: { en: "Master in Computer Science — UFPE", pt: "Mestre em Ciência da Computação — UFPE" },
+  phd: { en: "PhD Candidate in Computer Science — UFPE", pt: "Doutorando em Ciência da Computação — UFPE" },
+  eyebrow: {
+    en: "Fairness · LLMs · Machine Learning · Data Engineering",
+    pt: "Fairness · LLMs · Aprendizado de Máquina · Engenharia de Dados",
+  },
+};
+
 const navItems = [
-  { name: "Experience", href: "#experience" },
-  { name: "Publications", href: "#publications" },
-  { name: "Projects", href: "#projects" },
-  { name: "Talks", href: "#talks" },
+  { name: ui.experience, href: "#experience" },
+  { name: ui.publications, href: "#publications" },
+  { name: ui.projects, href: "#projects" },
+  { name: ui.talks, href: "#talks" },
 ];
 
 const publications: Publication[] = [
   {
     title: "An innovative model to mitigate the impact of oil and steel price dynamics on oil & gas sector projects",
-    conference: "21st Brazilian Meeting on Artificial Intelligence and Computational Intelligence (ENIAC 2024), Belém/PA",
+    conference: {
+      en: "21st Brazilian Meeting on Artificial Intelligence and Computational Intelligence (ENIAC 2024), Belém/PA",
+      pt: "21º Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2024), Belém/PA",
+    },
     url: "https://sol.sbc.org.br/index.php/eniac/article/view/33815",
     year: "2024",
   },
@@ -51,62 +71,98 @@ const publications: Publication[] = [
 const experiences: Experience[] = [
   {
     company: "Globo",
-    role: "Data Engineer II",
-    period: "Apr 2026 – Present",
-    description: "Building and governing the data architecture and pipelines of the GloboID products on Google Cloud Platform, using BigQuery, Dataform, Terraform and GitLab CI/CD.",
+    role: { en: "Data Engineer II", pt: "Engenheiro de Dados II" },
+    period: { en: "Apr 2026 – Present", pt: "abr 2026 – atual" },
+    description: {
+      en: "Building and governing the data architecture and pipelines of the GloboID products on Google Cloud Platform, using BigQuery, Dataform, Terraform and GitLab CI/CD.",
+      pt: "Construção e governança da arquitetura e dos pipelines de dados dos produtos GloboID na Google Cloud Platform, com BigQuery, Dataform, Terraform e GitLab CI/CD.",
+    },
   },
   {
     company: "Fundação 1Bi",
-    role: "Data Engineer",
-    period: "Feb 2023 – Mar 2026",
-    description: "Responsible for building and modernizing data architecture and pipelines for Fundação 1Bi's products, focusing on data solutions for educational platforms. Using tools like Airflow, DBT, Metabase, Airbyte, AWS (Athena, S3, Glue, RDS, DynamoDB) to compose a modern data stack architecture.",
+    role: { en: "Data Engineer", pt: "Engenheiro de Dados" },
+    period: { en: "Feb 2023 – Mar 2026", pt: "fev 2023 – mar 2026" },
+    description: {
+      en: "Responsible for building and modernizing data architecture and pipelines for Fundação 1Bi's products, focusing on data solutions for educational platforms. Using tools like Airflow, DBT, Metabase, Airbyte, AWS (Athena, S3, Glue, RDS, DynamoDB) to compose a modern data stack architecture.",
+      pt: "Responsável pela construção e modernização da arquitetura e dos pipelines de dados dos produtos da Fundação 1Bi, com foco em soluções de dados para plataformas educacionais. Uso de ferramentas como Airflow, DBT, Metabase, Airbyte e AWS (Athena, S3, Glue, RDS, DynamoDB) para compor uma arquitetura de modern data stack.",
+    },
   },
   {
     company: "Data Rudder",
-    role: "Junior Data Scientist",
-    period: "Aug 2021 – Jan 2023",
-    description: "Worked on supervised and unsupervised machine learning projects for clients in retail, finance, credit, health, and fraud sectors. Built predictive models (churn, risk scoring, fraud, real estate pricing) and results presentation dashboards.",
+    role: { en: "Junior Data Scientist", pt: "Cientista de Dados Júnior" },
+    period: { en: "Aug 2021 – Jan 2023", pt: "ago 2021 – jan 2023" },
+    description: {
+      en: "Worked on supervised and unsupervised machine learning projects for clients in retail, finance, credit, health, and fraud sectors. Built predictive models (churn, risk scoring, fraud, real estate pricing) and results presentation dashboards.",
+      pt: "Atuação em projetos de aprendizado de máquina supervisionado e não supervisionado para clientes dos setores de varejo, finanças, crédito, saúde e fraude. Desenvolvimento de modelos preditivos (churn, score de risco, fraude, precificação de imóveis) e dashboards de apresentação de resultados.",
+    },
   },
 ];
 
 const projects: Project[] = [
   {
-    title: "Ciência dos Ratos",
-    description: "Analytics platform focused on data science for Clube Náutico Capibaribe.",
+    title: { en: "Ciência dos Ratos", pt: "Ciência dos Ratos" },
+    description: {
+      en: "Analytics platform focused on data science for Clube Náutico Capibaribe.",
+      pt: "Plataforma analítica com foco em ciência de dados para o Clube Náutico Capibaribe.",
+    },
   },
   {
-    title: "Recria",
-    description: "Winner of the Hacker Cidadão hackathon (2023) and finalist of the 12th edition of Campus Mobile in the Smart Cities category (2024).",
+    title: { en: "Recria", pt: "Recria" },
+    description: {
+      en: "Winner of the Hacker Cidadão hackathon (2023) and finalist of the 12th edition of Campus Mobile in the Smart Cities category (2024).",
+      pt: "Vencedor do Hacker Cidadão (2023) e projeto finalista da 12ª edição do Campus Mobile na categoria Smart Cities (2024).",
+    },
   },
   {
-    title: "FolIA",
-    description: "A personal project for an artificial intelligence agent that offers personalized support to revelers during Carnival in Recife and Olinda.",
+    title: { en: "FolIA", pt: "FolIA" },
+    description: {
+      en: "A personal project for an artificial intelligence agent that offers personalized support to revelers during Carnival in Recife and Olinda.",
+      pt: "Projeto autoral de um agente de inteligência artificial desenvolvido para oferecer suporte personalizado a foliões durante o Carnaval de Recife e Olinda.",
+    },
   },
   {
-    title: "World Cup 2022",
-    description: "Machine learning project to predict possible outcomes of the 2022 World Cup matches.",
+    title: { en: "World Cup 2022", pt: "Copa do Mundo 2022" },
+    description: {
+      en: "Machine learning project to predict possible outcomes of the 2022 World Cup matches.",
+      pt: "Projeto de aprendizado de máquina para prever possíveis resultados dos jogos da Copa do Mundo de 2022.",
+    },
   },
 ];
 
 const talks: Talk[] = [
   {
-    title: "Ciência dos Ratos: Football Data with Python, JS and Vercel",
+    title: {
+      en: "Ciência dos Ratos: Football Data with Python, JS and Vercel",
+      pt: "Ciência dos Ratos: Dados no futebol com Python, JS e Vercel",
+    },
     event: "Python Nordeste 2026",
   },
   {
-    title: "Data Balancing with Python to Mitigate Sampling and Algorithmic Bias",
+    title: {
+      en: "Data Balancing with Python to Mitigate Sampling and Algorithmic Bias",
+      pt: "Balanceamento de dados com Python para mitigar vieses amostrais e algorítmicos",
+    },
     event: "Python Nordeste 2024",
   },
   {
-    title: "Building a Machine Learning Model to Predict Possible World Cup 2022 Outcomes",
+    title: {
+      en: "Building a Machine Learning Model to Predict Possible World Cup 2022 Outcomes",
+      pt: "Construindo um modelo de aprendizado de máquina para prever possíveis resultados da Copa do Mundo 2022",
+    },
     event: "AfroPython 2023 · TDC Connections 2023 · GitHub Global Latinx Tech Conference 2022",
   },
   {
-    title: "The First Three Months of 2020 – Python Analysis of the Initial Impact of COVID-19",
+    title: {
+      en: "The First Three Months of 2020 – Python Analysis of the Initial Impact of COVID-19",
+      pt: "Os três primeiros meses de 2020 – Análise com Python do impacto inicial da COVID-19",
+    },
     event: "Python Nordeste 2022",
   },
   {
-    title: "What Happens When You Combine Spotify, Python, and Data Science",
+    title: {
+      en: "What Happens When You Combine Spotify, Python, and Data Science",
+      pt: "O que acontece quando você junta Spotify, Python e ciência de dados",
+    },
     event: "Python Brasil 2020",
   },
 ];
@@ -118,16 +174,21 @@ const year = new Date().getFullYear();
 <nav class="nav" aria-label="Primary">
   <div class="nav-inner">
     <a href="#top" class="nav-brand">{fullName}</a>
-    <div class="nav-links">
-      {navItems.map((item) => <a href={item.href}>{item.name}</a>)}
+    <div class="nav-right">
+      <div class="nav-links">
+        {navItems.map((item) => <a href={item.href}><T t={item.name} /></a>)}
+      </div>
+      <button class="lang-toggle" type="button" title="Mudar idioma / Change language">
+        <span class="i18n-en" aria-label="Ver em português">PT</span><span class="i18n-pt" aria-label="View in English">EN</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg class="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
     </div>
-    <button class="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
-      <svg class="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-      <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-    </button>
   </div>
   <div id="mobile-menu" class="nav-mobile" hidden>
-    {navItems.map((item) => <a href={item.href}>{item.name}</a>)}
+    {navItems.map((item) => <a href={item.href}><T t={item.name} /></a>)}
   </div>
 </nav>
 
@@ -136,11 +197,11 @@ const year = new Date().getFullYear();
   <section class="hero fade-up">
     <div class="wrap hero-grid">
       <div class="hero-id">
-        <img class="avatar" src={`${import.meta.env.BASE_URL}profile.jpg`} alt={`Portrait of ${fullName}`} width="112" height="112" />
+        <img class="avatar" src={`${import.meta.env.BASE_URL}profile.jpg`} alt={fullName} width="112" height="112" />
         <h1>{fullName}</h1>
-        <p class="hero-role">Research and Data Engineer</p>
-        <p class="hero-edu">Master in Computer Science — UFPE</p>
-        <p class="hero-edu">PhD Candidate in Computer Science — UFPE</p>
+        <p class="hero-role"><T t={ui.role} /></p>
+        <p class="hero-edu"><T t={ui.master} /></p>
+        <p class="hero-edu"><T t={ui.phd} /></p>
         <p class="hero-edu">{email}</p>
         <div class="socials">
           {socials.map((s) => (
@@ -156,8 +217,8 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="hero-bio">
-        <p class="eyebrow">Fairness · LLMs · Machine Learning · Data Engineering</p>
-        <div class="bio">
+        <p class="eyebrow"><T t={ui.eyebrow} /></p>
+        <div class="bio i18n-en" lang="en">
           <p class="bio-lead">
             My current research investigates the causal propagation of social biases in autoregressive
             large language models. I focus on understanding under which conditions and through which
@@ -172,6 +233,21 @@ const year = new Date().getFullYear();
             learning and artificial intelligence.
           </p>
         </div>
+        <div class="bio i18n-pt" lang="pt-BR">
+          <p class="bio-lead">
+            Minha pesquisa atual investiga a propagação causal de vieses sociais em grandes modelos de
+            linguagem autorregressivos. Busco entender em quais condições e por meio de quais mecanismos
+            os vieses codificados nas representações internas influenciam disparidades comportamentais
+            na geração de texto aberta, com base em inferência causal e interpretabilidade mecanicista.
+          </p>
+          <p class="bio-small">
+            Meu trabalho busca identificar, medir e mitigar vieses para promover resultados mais
+            equitativos. Também tenho interesse em desenvolver métodos para detectar discriminação e
+            avaliar a justiça em sistemas de reconhecimento facial. Meus interesses de pesquisa incluem
+            <span class="hl">ética</span>, <span class="hl">justiça</span> e o
+            <span class="hl">impacto social</span> do aprendizado de máquina e da inteligência artificial.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -179,22 +255,17 @@ const year = new Date().getFullYear();
   <!-- Experience -->
   <section id="experience" class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Experience</h2></div>
+      <div class="section-head"><h2><T t={ui.experience} /></h2></div>
       <div class="rows">
         {experiences.map((exp) => (
           <article class="row">
             <div class="row-meta">
-              <span class="meta-strong">{exp.period}</span>
+              <span class="meta-strong"><T t={exp.period} /></span>
             </div>
             <div class="row-body">
-              <h3>{exp.role}</h3>
+              <h3><T t={exp.role} /></h3>
               <p class="row-accent">{exp.company}</p>
-              <p class="row-text">{exp.description}</p>
-              {exp.highlights && (
-                <ul class="row-list">
-                  {exp.highlights.map((h) => <li>{h}</li>)}
-                </ul>
-              )}
+              <p class="row-text"><T t={exp.description} /></p>
             </div>
           </article>
         ))}
@@ -205,7 +276,7 @@ const year = new Date().getFullYear();
   <!-- Publications -->
   <section id="publications" class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Publications</h2></div>
+      <div class="section-head"><h2><T t={ui.publications} /></h2></div>
       <div class="rows">
         {publications.map((pub, i) => (
           <a class="row row-link" href={pub.url} target="_blank" rel="noopener noreferrer">
@@ -215,7 +286,7 @@ const year = new Date().getFullYear();
             </div>
             <div class="row-body">
               <h3>{pub.title}</h3>
-              <p class="row-faint">{pub.conference}</p>
+              <p class="row-faint"><T t={pub.conference} /></p>
             </div>
             <svg class="row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
           </a>
@@ -227,13 +298,13 @@ const year = new Date().getFullYear();
   <!-- Projects -->
   <section id="projects" class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Projects</h2></div>
+      <div class="section-head"><h2><T t={ui.projects} /></h2></div>
       <div class="cards">
         {projects.map((p, i) => (
           <article class="card">
             <span class="num">{pad(i)}</span>
-            <h3>{p.title}</h3>
-            <p class="row-text">{p.description}</p>
+            <h3><T t={p.title} /></h3>
+            <p class="row-text"><T t={p.description} /></p>
           </article>
         ))}
       </div>
@@ -243,7 +314,7 @@ const year = new Date().getFullYear();
   <!-- Talks -->
   <section id="talks" class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Talks</h2></div>
+      <div class="section-head"><h2><T t={ui.talks} /></h2></div>
       <div class="rows">
         {talks.map((talk, i) => (
           <article class="row">
@@ -251,7 +322,7 @@ const year = new Date().getFullYear();
               <span class="num">{pad(i)}</span>
             </div>
             <div class="row-body">
-              <h3>{talk.title}</h3>
+              <h3><T t={talk.title} /></h3>
               <p class="row-accent">{talk.event}</p>
             </div>
           </article>
@@ -280,6 +351,7 @@ const year = new Date().getFullYear();
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
   const menu = document.getElementById("mobile-menu");
+  const langBtn = document.querySelector<HTMLButtonElement>(".lang-toggle");
 
   const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 12);
   onScroll();
@@ -293,6 +365,16 @@ const year = new Date().getFullYear();
   };
   toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+
+  langBtn?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.dataset.lang === "pt" ? "en" : "pt";
+    root.dataset.lang = next;
+    root.lang = next === "pt" ? "pt-BR" : "en";
+    try {
+      localStorage.setItem("lang", next);
+    } catch {}
+  });
 </script>
 
 <style>
@@ -337,9 +419,39 @@ const year = new Date().getFullYear();
     transition: color 0.2s;
   }
   .nav-brand:hover { color: var(--ink-muted); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
   .nav-links {
     display: flex;
     gap: 1.6rem;
+  }
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.75rem;
+    min-width: 2.25rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .lang-toggle:hover {
+    color: var(--ink);
+    border-color: rgba(26, 25, 23, 0.4);
+  }
+  .lang-toggle:focus-visible,
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .nav-links a {
     font-size: 13px;
@@ -617,6 +729,7 @@ const year = new Date().getFullYear();
   /* Responsive */
   @media (max-width: 860px) {
     .nav-links { display: none; }
+    .nav-right { gap: 0.5rem; }
     .nav-toggle { display: inline-flex; }
   }
 
