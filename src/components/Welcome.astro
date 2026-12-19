@@ -10,12 +10,7 @@ interface Experience {
   role: string;
   period?: string;
   description: string;
-}
-
-interface Startup {
-  company: string;
-  role: string;
-  description: string;
+  highlights?: string[];
 }
 
 interface Project {
@@ -44,7 +39,6 @@ const socials = [
 
 const navItems = [
   { name: "Experience", href: "#experience" },
-  { name: "Startup", href: "#startup" },
   { name: "Publications", href: "#publications" },
   { name: "Projects", href: "#projects" },
   { name: "Talks", href: "#talks" },
@@ -60,6 +54,19 @@ const publications: Publication[] = [
 ];
 
 const experiences: Experience[] = [
+  {
+    company: "Globo",
+    role: "Data Engineer II",
+    period: "Apr 2026 – Present",
+    description: "Responsible for evolving the data architecture and pipelines of the GloboID products, building, maintaining and governing solutions on Google Cloud Platform with a focus on scalability, automation and data reliability.",
+    highlights: [
+      "Design, evolution and maintenance of the data architecture on Google Cloud Platform.",
+      "Data processing and modeling with BigQuery and Dataform to build analytical pipelines and data transformations.",
+      "Infrastructure as code (IaC) with Terraform for provisioning and permission control of Google Cloud Platform resources.",
+      "Data governance and access management through IAM, Authorized Views and BigQuery access policies.",
+      "Deployment automation and versioning with Git, GitLab and GitLab CI/CD.",
+    ],
+  },
   {
     company: "Fundação 1Bi",
     role: "Data Engineer",
@@ -89,14 +96,6 @@ const experiences: Experience[] = [
     role: "IT Intern (Programmer)",
     period: "Sep 2020 – Aug 2021",
     description: "Automation of repetitive processes and development of internal systems using Python and JavaScript. Creation of PRFN5's institutional website.",
-  },
-];
-
-const startup: Startup[] = [
-  {
-    company: "Recria",
-    role: "Co-founder",
-    description: "Responsible for data strategy and development of technology-based products addressing the circular economy. The startup is currently in the pre-incubation phase and finalizing its MVP through the innovation program of UPE and UFPE, and Recria won the 2024 Open Innovation competition run by the Recife City Hall.",
   },
 ];
 
@@ -225,26 +224,11 @@ const year = new Date().getFullYear();
               <h3>{exp.role}</h3>
               <p class="row-accent">{exp.company}</p>
               <p class="row-text">{exp.description}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Startup -->
-  <section id="startup" class="section">
-    <div class="wrap">
-      <div class="section-head"><h2>Startup</h2></div>
-      <div class="rows">
-        {startup.map((stp) => (
-          <article class="row">
-            <div class="row-meta">
-              <span class="tag">{stp.role}</span>
-            </div>
-            <div class="row-body">
-              <h3>{stp.company}</h3>
-              <p class="row-text">{stp.description}</p>
+              {exp.highlights && (
+                <ul class="row-list">
+                  {exp.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              )}
             </div>
           </article>
         ))}
@@ -610,6 +594,16 @@ const year = new Date().getFullYear();
     line-height: 1.65;
     margin-top: 0.375rem;
   }
+
+  .row-list {
+    margin-top: 0.5rem;
+    padding-left: 1.1rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+  .row-list li + li { margin-top: 0.2rem; }
+  .row-list li::marker { color: var(--ink-faint); }
 
   /* Project cards */
   .cards {
