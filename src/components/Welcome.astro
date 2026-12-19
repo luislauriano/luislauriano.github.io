@@ -197,7 +197,7 @@ const year = new Date().getFullYear();
   <section class="hero fade-up">
     <div class="wrap hero-grid">
       <div class="hero-id">
-        <img class="avatar" src={`${import.meta.env.BASE_URL}profile.jpg`} alt={fullName} width="112" height="112" />
+        <img class="avatar" src={`${import.meta.env.BASE_URL}profile.jpg`} alt={fullName} width="160" height="213" />
         <h1>{fullName}</h1>
         <p class="hero-role"><T t={ui.role} /></p>
         <p class="hero-edu"><T t={ui.master} /></p>
@@ -499,14 +499,16 @@ const year = new Date().getFullYear();
     align-items: start;
   }
   .avatar {
-    width: 7rem;
-    height: 7rem;
-    border-radius: 50%;
+    width: 10rem;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 0.75rem;
     display: block;
     object-fit: cover;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
     background: var(--surface);
-    box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--border), 0 1px 2px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px -14px rgba(26, 25, 23, 0.25);
   }
   .hero h1 {
     font-size: 26px;
@@ -738,7 +740,7 @@ const year = new Date().getFullYear();
     .hero { padding: 6rem 1.5rem 2.5rem; }
     .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
     .hero-id { text-align: center; }
-    .avatar { margin-left: auto; margin-right: auto; width: 6rem; height: 6rem; }
+    .avatar { margin-left: auto; margin-right: auto; width: 8rem; }
     .hero h1 { font-size: 1.25rem; }
     .socials { justify-content: center; }
     .bio-lead { font-size: 17px; }
